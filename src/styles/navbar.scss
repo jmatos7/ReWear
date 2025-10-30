@@ -1,0 +1,159 @@
+@use "./variables.scss" as *;
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 4rem;
+  background-color: $cor-fundo;
+  color: $cor-secundaria;
+  position: relative;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+
+  &__logo img {
+    height: 45px;
+    width: auto;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center; // centra verticalmente
+    gap: 0.2rem; // espaço entre texto e seta
+    cursor: pointer;
+    position: relative;
+
+    span,
+    a {
+      color: $cor-secundaria;
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+
+      .seta {
+        transition: transform 0.3s ease;
+        font-size: 0.8rem;
+      }
+
+    }
+
+    &.mulher>span:hover,
+    &.mulher>a:hover {
+      color: #CBA6C3; // lilás pastel
+    }
+
+    &.homem>span:hover,
+    &.homem>a:hover {
+      color: #9CC5D9; // azul pastel
+    }
+
+    &:hover .seta {
+        transform: rotate(180deg); // gira no mesmo lugar
+      }
+    /* ===== MEGA MENU ===== */
+    .mega-menu {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #fff;
+      display: flex;
+      justify-content: space-between;
+      padding: 2rem 3rem;
+      border-radius: 1rem;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      min-width: 600px;
+      gap: 3rem;
+    }
+
+    &:hover .mega-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .mega-menu__column {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      h4 {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: $cor-accento;
+        margin-bottom: 0.4rem;
+      }
+
+      a {
+        color: $cor-secundaria;
+        font-size: 0.9rem;
+        transition: color 0.2s;
+
+        &:hover {
+          color: $cor-accento;
+        }
+      }
+    }
+  }
+
+  &__icons {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    .navbar__icon {
+      font-size: 1.3rem;
+      color: $cor-secundaria;
+      cursor: pointer;
+      transition: color 0.3s ease, transform 0.2s ease;
+
+      &:hover {
+        color: $cor-accento;
+        transform: scale(1.1);
+      }
+    }
+  }
+
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 900px) {
+  .navbar {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem 2rem;
+
+    &__links {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .mega-menu {
+      position: static !important;
+      transform: none !important;
+      box-shadow: none;
+      border-radius: 0;
+      min-width: auto;
+      padding: 1rem;
+      visibility: visible;
+      opacity: 1;
+      flex-direction: column;
+      gap: 1rem;
+    }
+  }
+}
